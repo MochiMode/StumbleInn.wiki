@@ -1,14 +1,9 @@
-**Characters**
-***
-
-TopDownCharacter
-BP_Drinker
-**Objects**
-BP_Crate
-BP_Table
-BP_Shelf
-BP_Sink
-BP_Entrance
-***
-
-***
+**Characters**  return
+TopDownCharacter  return
+BP_Drinker  return
+**Objects**  return
+BP_Crate  return
+BP_Table  return
+BP_Shelf  return
+BP_Sink  return
+BP_Entrance  return
