@@ -1,0 +1,6 @@
+TopDownCharacter
+BP_Drinker
+BP_Crate
+BP_Table
+BP_Shelf
+BP_Sink
