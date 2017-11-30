@@ -1,10 +1,14 @@
 ## TopDownCharacter
 ### Components
+[InteractSphere](Programming#interactsphere)
 ### Variables
 ### Events
 [InputAction Interact](Programming#inputaction-interact)  
 [InteractSpreadCheck](Programming#interactspreadcheck)  
 [InteractSuccess](Programming#interactsuccess)  
+
+### InteractSphere
+A sphere collision component used to validate if interactive objects are within a specified distance of the player.  
 
 ### InputAction Interact
 Mapped to [space] and [face down].  
