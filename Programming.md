@@ -1,5 +1,5 @@
 # TopDownCharacter
-[InputAction Interact](##InputAction-Interacts)
+[InputAction Interact](#InputAction-Interacts)
 a  
 a  
 a  
