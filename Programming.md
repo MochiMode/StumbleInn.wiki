@@ -6,6 +6,7 @@
 [InputAction Interact](Programming#inputaction-interact)  
 [InteractSpreadCheck](Programming#interactspreadcheck)  
 [InteractSuccess](Programming#interactsuccess)  
+[InteractWithObject](Programming#interactwithobject)  
 
 ### InteractSphere
 A sphere collision component used to validate if interactive objects are within a specified distance of the player.  
@@ -23,3 +24,9 @@ Performs two line traces with a spread of 30° in the direction the player chara
 * If an object is not hit, then there is no object for the player to interact with.
 
 ### InteractSuccess
+Called automatically by [InputAction Interact](Programming#inputaction-interact) and [InteractSpreadCheck](Programming#interactspreadcheck) when an object is hit by line trace.  
+Checks that the object hit is overlapped by [InteractSphere](Programming#interactsphere).  
+If the object hit is overlapped by InteractSphere, then the object is passed to the [InteractWithObject](Programming#interactwithobject) event.  
+If the object hit is not overlapped by InteractSphere, then the object is outside of the player character's influence.  
+
+### InteractWithObject
