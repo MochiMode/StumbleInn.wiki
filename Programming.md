@@ -1,4 +1,7 @@
 ## TopDownCharacter
+### Components
+### Variables
+### Events
 [InputAction Interact](Programming#inputaction-interact)  
 [InteractSpreadCheck](Programming#interactspreadcheck)  
 [InteractSuccess](Programming#interactsuccess)  
