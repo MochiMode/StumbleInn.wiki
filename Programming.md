@@ -2,7 +2,7 @@
 ### Components
 [InteractSphere](Programming#interactsphere)
 ### Variables
-[Carrying](Programming#carrying)
+[carrying](Programming#carrying)
 ### Events
 [InputAction Interact](Programming#inputaction-interact)  
 [InteractSpreadCheck](Programming#interactspreadcheck)  
@@ -46,7 +46,7 @@ Passes the name of the hit object through a switch.
 If the name of the object matches a valid name in the switch then the corresponding execution path is followed.  
 * BP_Shelf - Casts hit object reference to BP_Shelf and passes this to the [PlaceItemOnShelf](Programming#placeitemonshelf) event.  
 * BP_Crate - Casts hit object reference to BP_Crate. Calls GetItemID function in BP_Crate and returns the item ID held by the crate. This item ID integer is passed to the [GetItem](Programming#getitem) event of TopDownCharacter.  
-* BP_Table - Casts hit object reference to BP_Table. The execution path branches according to the [Carrying](Programming#carrying) boolean.  
+* BP_Table - Casts hit object reference to BP_Table. The execution path branches according to the [carrying](Programming#carrying) boolean.  
 1. If the player is carrying an item, [ServeDrink](Programming#servedrink) event is called and passed a reference to the BP_Table.  
 2. If the player is not carrying an item, the [ClearTable](Programming#cleartable) event is called and passed a reference to the BP_Table.  
 
