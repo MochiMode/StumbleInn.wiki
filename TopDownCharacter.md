@@ -61,7 +61,7 @@ Receives a reference to an instance of [BP_Shelf](BP_Shelf).
 This event can perform one of two actions.  
 * If the player is [Carrying](TopDownCharacter#carrying) an item, and the [BP_Shelf](BP_Shelf) is not stocked:  
 1. The [Item](BP_Shelf#item) sprite of the [BP_Shelf](BP_Shelf) is set to visible.  
-2. StockShelf is called in the [BP_Shelf](BP_Shelf) and passed the [ItemID](TopDownCharacter#itemid) held by the player.
+2. [StockShelf](BP_Shelf#stockshelf) is called in the [BP_Shelf](BP_Shelf) and passed the [ItemID](TopDownCharacter#itemid) held by the player.
 3. The [Carrying](TopDownCharacter#carrying) boolean of the player is set to false.
 * If the player is not [Carrying](TopDownCharacter#carrying) an item, and the [BP_Shelf](BP_Shelf) is stocked:  
 1. The PlayerPickUp function in the [BP_Shelf](BP_Shelf) is called and returns a DrinkID integer that is set as the value of the player's [ItemID](TopDownCharacter#itemid).
