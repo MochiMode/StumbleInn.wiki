@@ -48,26 +48,26 @@ If the object hit is not overlapped by InteractSphere, then the object is outsid
 Called automatically by [InteractSuccess](TopDownCharacter#interactsuccess), receives a reference to a hit actor.  
 Passes the name of the hit object through a switch.  
 If the name of the object matches a valid name in the switch then the corresponding execution path is followed.  
-* BP_Shelf - Casts hit object reference to BP_Shelf and passes this to the [PlaceItemOnShelf](TopDownCharacter#placeitemonshelf) event.  
-* BP_Crate - Casts hit object reference to BP_Crate. Calls GetItemID function in BP_Crate and returns the item ID held by the crate. This item ID integer is passed to the [GetItem](TopDownCharacter#getitem) event.  
-* BP_Table - Casts hit object reference to BP_Table. The execution path branches according to the [Carrying](TopDownCharacter#carrying) boolean.  
+* [BP_Shelf](BP_Shelf): Casts hit object reference to [BP_Shelf](BP_Shelf) and passes this to the [PlaceItemOnShelf](TopDownCharacter#placeitemonshelf) event.  
+* BP_Crate: Casts hit object reference to BP_Crate. Calls GetItemID function in BP_Crate and returns the item ID held by the crate. This item ID integer is passed to the [GetItem](TopDownCharacter#getitem) event.  
+* BP_Table: Casts hit object reference to BP_Table. The execution path branches according to the [Carrying](TopDownCharacter#carrying) boolean.  
 1. If the player is [Carrying](TopDownCharacter#carrying) an item, the [ServeDrink](TopDownCharacter#servedrink) event is called and passed a reference to the BP_Table hit.  
 2. If the player is not [Carrying](TopDownCharacter#carrying) an item, the [ClearTable](TopDownCharacter#cleartable) event is called and passed a reference to the BP_Table hit.  
-* BP_Sink - Calls [DownSink](TopDownCharacter#downsink) event.
+* BP_Sink: Calls [DownSink](TopDownCharacter#downsink) event.
 
 ### PlaceItemOnShelf
-Called automatically by [InteractWithObject](TopDownCharacter#interactwithobject), receives a reference to an instance of BP_Shelf.  
+Called automatically by [InteractWithObject](TopDownCharacter#interactwithobject), receives a reference to an instance of [BP_Shelf](BP_Shelf).  
 Event performs one of two actions.  
-* If the player is [Carrying](TopDownCharacter#carrying) an item, and the BP_Shelf is not stocked:  
-1. The item sprite of the BP_Shelf is set to visible.  
-2. StockShelf is called in the BP_Shelf and passed the [ItemID](TopDownCharacter#itemid) held by the player.
+* If the player is [Carrying](TopDownCharacter#carrying) an item, and the [BP_Shelf](BP_Shelf) is not stocked:  
+1. The item sprite of the [BP_Shelf](BP_Shelf) is set to visible.  
+2. StockShelf is called in the [BP_Shelf](BP_Shelf) and passed the [ItemID](TopDownCharacter#itemid) held by the player.
 3. The [Carrying](TopDownCharacter#carrying) boolean of the player is set to false.
-* If the player is not [Carrying](TopDownCharacter#carrying) an item, and the BP_Shelf is stocked:  
-1. The PlayerPickUp function in the BP_Shelf is called and returns a DrinkID integer that is set as the value of the player's [ItemID](TopDownCharacter#itemid).
+* If the player is not [Carrying](TopDownCharacter#carrying) an item, and the [BP_Shelf](BP_Shelf) is stocked:  
+1. The PlayerPickUp function in the [BP_Shelf](BP_Shelf) is called and returns a DrinkID integer that is set as the value of the player's [ItemID](TopDownCharacter#itemid).
 2. The PlayerPickUp function also returns a sprite that is set as the sprite of the player's held item; the player's held item sprite is set to visible.
 3. The [Carrying](TopDownCharacter#carrying) boolean of the player is set to true.  
-* If the player is not [Carrying](TopDownCharacter#carrying) an item and the BP_Shelf is not stocked, nothing happens as both the player's hands and the shelf are empty.  
-* If the player is [Carrying](TopDownCharacter#carrying) an item and the BP_Shelf is stocked, nothing happens as both the player's hands and the shelf are full.  
+* If the player is not [Carrying](TopDownCharacter#carrying) an item and the [BP_Shelf](BP_Shelf) is not stocked, nothing happens as both the player's hands and the shelf are empty.  
+* If the player is [Carrying](TopDownCharacter#carrying) an item and the [BP_Shelf](BP_Shelf) is stocked, nothing happens as both the player's hands and the shelf are full.  
 
 ### GetItem
 
