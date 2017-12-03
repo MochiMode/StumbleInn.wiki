@@ -2,8 +2,8 @@
 ### Components
 [InteractSphere](Programming#interactsphere)
 ### Variables
-[Carrying](Programming#carrying)
-[ItemID](Programming#itemid)
+[Carrying](Programming#carrying)  
+[ItemID](Programming#itemid)  
 ### Events
 [InputAction Interact](Programming#inputaction-interact)  
 [InteractSpreadCheck](Programming#interactspreadcheck)  
