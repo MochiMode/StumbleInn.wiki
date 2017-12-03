@@ -59,16 +59,16 @@ If the name of the object matches a valid name in the switch then the correspond
 Called automatically by [InteractWithObject](TopDownCharacter#interactwithobject).  
 Receives a reference to an instance of [BP_Shelf](BP_Shelf).  
 This event can perform one of two actions.  
-* If the player is [Carrying](TopDownCharacter#carrying) an item, and the [BP_Shelf](BP_Shelf) is not stocked:  
+* If the player is [carrying](TopDownCharacter#carrying) an item, and the [BP_Shelf](BP_Shelf) is not [stocked](BP_Shelf#stocked):  
 1. The [Item](BP_Shelf#item) sprite of the [BP_Shelf](BP_Shelf) is set to visible.  
 2. [StockShelf](BP_Shelf#stockshelf) is called in the [BP_Shelf](BP_Shelf) and passed the [ItemID](TopDownCharacter#itemid) held by the player.
 3. The [Carrying](TopDownCharacter#carrying) boolean of the player is set to false.
-* If the player is not [Carrying](TopDownCharacter#carrying) an item, and the [BP_Shelf](BP_Shelf) is stocked:  
+* If the player is not [carrying](TopDownCharacter#carrying) an item, and the [BP_Shelf](BP_Shelf) is [stocked](BP_Shelf#stocked):  
 1. The PlayerPickUp function in the [BP_Shelf](BP_Shelf) is called and returns a DrinkID integer that is set as the value of the player's [ItemID](TopDownCharacter#itemid).
 2. The PlayerPickUp function also returns a sprite that is set as the sprite of the player's held item; the player's held item sprite is set to visible.
 3. The [Carrying](TopDownCharacter#carrying) boolean of the player is set to true.  
-* If the player is not [Carrying](TopDownCharacter#carrying) an item and the [BP_Shelf](BP_Shelf) is not stocked, nothing happens as both the player's hands and the shelf are empty.  
-* If the player is [Carrying](TopDownCharacter#carrying) an item and the [BP_Shelf](BP_Shelf) is stocked, nothing happens as both the player's hands and the shelf are full.  
+* If the player is not [carrying](TopDownCharacter#carrying) an item and the [BP_Shelf](BP_Shelf) is not [stocked](BP_Shelf#stocked), nothing happens as both the player's hands and the shelf are empty.  
+* If the player is [carrying](TopDownCharacter#carrying) an item and the [BP_Shelf](BP_Shelf) is [stocked](BP_Shelf#stocked), nothing happens as both the player's hands and the shelf are full.  
 
 ### GetItem
 
