@@ -8,10 +8,10 @@
 [InteractSpreadCheck](Programming#interactspreadcheck)  
 [InteractSuccess](Programming#interactsuccess)  
 [InteractWithObject](Programming#interactwithobject)  
-[PlaceItemOnShelf](Programming#placeitemonshelf)
-[GetItem](Programming#getitem)
-[ServeDrink](Programming#servedrink)
-[ClearTable](Programming#cleartable)
+[PlaceItemOnShelf](Programming#placeitemonshelf)  
+[GetItem](Programming#getitem)  
+[ServeDrink](Programming#servedrink)  
+[ClearTable](Programming#cleartable)  
 
 ### Components
 ### InteractSphere
