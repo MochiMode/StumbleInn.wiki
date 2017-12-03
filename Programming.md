@@ -59,14 +59,16 @@ If the name of the object matches a valid name in the switch then the correspond
 ### PlaceItemOnShelf
 Called automatically by [InteractWithObject](Programming#interactwithobject), receives a reference to an instance of BP_Shelf.  
 Event performs one of two actions.  
-* If the player is [Carrying](Programming#carrying) an item, and the BP_Shelf is not stocked -  
-1. the item sprite of the BP_Shelf is set to visible  
-2. StockShelf is called in the BP_Shelf and passed the [ItemID](programming#itemid) held by the player
-3. the [Carrying](Programming#carrying) boolean of the player is set to false
+* If the player is [Carrying](Programming#carrying) an item, and the BP_Shelf is not stocked:  
+1. The item sprite of the BP_Shelf is set to visible.  
+2. StockShelf is called in the BP_Shelf and passed the [ItemID](programming#itemid) held by the player.
+3. The [Carrying](Programming#carrying) boolean of the player is set to false.
 * If the player is not [Carrying](Programming#carrying) an item, and the BP_Shelf is stocked -  
-1. the PlayerPickUp function in the BP_Shelf is called and returns a DrinkID integer that is set as the value of the player's [ItemID](Programming#itemid)
-2. the PlayerPickUp function also returns a sprite that is set as the sprite of the player's held item; the player's held item sprite is set to be visible
-3. the [Carrying](Programming#carrying) boolean of the player is set to true
+1. The PlayerPickUp function in the BP_Shelf is called and returns a DrinkID integer that is set as the value of the player's [ItemID](Programming#itemid).
+2. The PlayerPickUp function also returns a sprite that is set as the sprite of the player's held item; the player's held item sprite is set to visible.
+3. The [Carrying](Programming#carrying) boolean of the player is set to true.  
+* If the player is not [Carrying](Programming#carrying) an item and the BP_Shelf is not stocked, nothing happens as both the player's hands and the shelf are empty.  
+* If the player is [Carrying](Programming#carrying) an item and the BP_Shelf is stocked, nothing happens as both the player's hands and the shelf are full.  
 
 ### GetItem
 
