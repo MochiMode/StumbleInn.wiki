@@ -26,7 +26,7 @@ An integer used to indicated the type of item placed on it.
 ### Events
 ### StockShelf
 Called automatically by [TopDownCharacter's](TopDownCharacter) [PlaceItemOnShelf](TopDownCharacter#placeitemonshelf).  
-Receives an integer value ItemID.  
+Receives an integer value "ItemID".  
 Sets the [Stocked](BP_Shelf#stocked) boolean to true.  
 Sets the [StockedItemID](BP_Shelf#stockeditemid) integer to the received value of ItemID.  
 Passes the value of [StockedItemID](BP_Shelf#stockeditemid) through a switch and sets the sprite of the [Item](BP_Shelf#item) component to the corresponding sprite.  
