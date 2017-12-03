@@ -1,18 +1,18 @@
 ### Components
-[InteractSphere](Programming#interactsphere)
+[InteractSphere](TopDownCharacter#interactsphere)
 ### Variables
-[Carrying](Programming#carrying)  
-[ItemID](Programming#itemid)  
+[Carrying](TopDownCharacter#carrying)  
+[ItemID](TopDownCharacter#itemid)  
 ### Events
-[InputAction Interact](Programming#inputaction-interact)  
-[InteractSpreadCheck](Programming#interactspreadcheck)  
-[InteractSuccess](Programming#interactsuccess)  
-[InteractWithObject](Programming#interactwithobject)  
-[PlaceItemOnShelf](Programming#placeitemonshelf)  
-[GetItem](Programming#getitem)  
-[ServeDrink](Programming#servedrink)  
-[ClearTable](Programming#cleartable)  
-[DownSink](Programming#downsink)  
+[InputAction Interact](TopDownCharacter#inputaction-interact)  
+[InteractSpreadCheck](TopDownCharacter#interactspreadcheck)  
+[InteractSuccess](TopDownCharacter#interactsuccess)  
+[InteractWithObject](TopDownCharacter#interactwithobject)  
+[PlaceItemOnShelf](TopDownCharacter#placeitemonshelf)  
+[GetItem](TopDownCharacter#getitem)  
+[ServeDrink](TopDownCharacter#servedrink)  
+[ClearTable](TopDownCharacter#cleartable)  
+[DownSink](TopDownCharacter#downsink)  
 
 ### Components
 ### InteractSphere
