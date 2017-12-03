@@ -56,7 +56,8 @@ If the name of the object matches a valid name in the switch then the correspond
 * BP_Sink: Calls [DownSink](TopDownCharacter#downsink) event.
 
 ### PlaceItemOnShelf
-Called automatically by [InteractWithObject](TopDownCharacter#interactwithobject), receives a reference to an instance of [BP_Shelf](BP_Shelf).  
+Called automatically by [InteractWithObject](TopDownCharacter#interactwithobject).  
+Receives a reference to an instance of [BP_Shelf](BP_Shelf).  
 This event can perform one of two actions.  
 * If the player is [Carrying](TopDownCharacter#carrying) an item, and the [BP_Shelf](BP_Shelf) is not stocked:  
 1. The [Item](BP_Shelf#item) sprite of the [BP_Shelf](BP_Shelf) is set to visible.  
