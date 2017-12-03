@@ -26,7 +26,7 @@ An integer used to indicated the type of item placed on it.
 ### Functions
 ### PlayerPickUp
 Called automatically by [TopDownCharacter's](TopDownCharacter) [PlaceItemOnShelf](TopDownCharacter#placeitemonshelf).  
-Calls [EmptyShelf](BP_Shelf#emptyshelf).
+Calls [EmptyShelf](BP_Shelf#emptyshelf).  
 Returns the sprite component of [Item](BP_Shelf#item), and returns [StockedItemID](BP_Shelf#stockeditemid).  
 
 ### Events
