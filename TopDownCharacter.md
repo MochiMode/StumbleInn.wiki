@@ -1,4 +1,3 @@
-## TopDownCharacter
 ### Components
 [InteractSphere](Programming#interactsphere)
 ### Variables
