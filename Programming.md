@@ -12,6 +12,7 @@
 [GetItem](Programming#getitem)  
 [ServeDrink](Programming#servedrink)  
 [ClearTable](Programming#cleartable)  
+[DownSink](Programming#downsink)  
 
 ### Components
 ### InteractSphere
@@ -49,6 +50,7 @@ If the name of the object matches a valid name in the switch then the correspond
 * BP_Table - Casts hit object reference to BP_Table. The execution path branches according to the [carrying](Programming#carrying) boolean.  
 1. If the player is carrying an item, the [ServeDrink](Programming#servedrink) event is called and passed a reference to the BP_Table hit.  
 2. If the player is not carrying an item, the [ClearTable](Programming#cleartable) event is called and passed a reference to the BP_Table hit.  
+* BP_Sink - Calls [DownSink](Programming#downsink) event in TopDownCharacter.
 
 ### PlaceItemOnShelf
 
@@ -57,3 +59,5 @@ If the name of the object matches a valid name in the switch then the correspond
 ### ServeDrink
 
 ### ClearTable
+
+### DownSink
