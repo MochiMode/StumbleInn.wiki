@@ -6,9 +6,11 @@
 [StockedItemID](BP_Shelf#stockeditemid)  
 
 ### Functions
+[PlayerPickUp](BP_Shelf#playerpickup)
 
 ### Events
 [StockShelf](BP_Shelf#stockshelf)
+[EmptyShelf](BP_Shelf#emptyshelf)
 
 ### Components
 ### Item
@@ -22,6 +24,10 @@ A boolean used to indicate whether the shelf has an item placed on it.
 An integer used to indicated the type of item placed on it.  
 
 ### Functions
+### PlayerPickUp
+Called automatically by [TopDownCharacter's](TopDownCharacter) [PlaceItemOnShelf](TopDownCharacter#placeitemonshelf).  
+Calls [EmptyShelf](BP_Shelf#emptyshelf).
+Returns the sprite component of [Item](BP_Shelf#item), and returns [StockedItemID](BP_Shelf#stockeditemid).  
 
 ### Events
 ### StockShelf
@@ -31,3 +37,5 @@ Sets the [Stocked](BP_Shelf#stocked) boolean to true.
 Sets the [StockedItemID](BP_Shelf#stockeditemid) integer to the received value of ItemID.  
 Passes the value of [StockedItemID](BP_Shelf#stockeditemid) through a switch and sets the sprite of the [Item](BP_Shelf#item) component to the corresponding sprite.  
 Sets the [Item](BP_Shelf#item) component to visible.  
+
+### EmptyShelf
