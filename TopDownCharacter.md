@@ -29,45 +29,45 @@ An integer used to indicate the type of item being carried by the player.
 ### InputAction Interact
 Mapped to [space] and [face down].  
 Performs a line trace in the direction the player character is facing.  
-* If an object is hit, then the hit object is passed to the [InteractSuccess](Programming#interactsuccess) event.  
-* If an object is not hit, then the [InteractSpreadCheck](Programming#interactspreadcheck) event is called.
+* If an object is hit, then the hit object is passed to the [InteractSuccess](TopDownCharacter#interactsuccess) event.  
+* If an object is not hit, then the [InteractSpreadCheck](TopDownCharacter#interactspreadcheck) event is called.
 
 ### InteractSpreadCheck
-Called automatically by [InputAction Interact](Programming#inputaction-interact) when an object is not hit.  
+Called automatically by [InputAction Interact](TopDownCharacter#inputaction-interact) when an object is not hit.  
 Performs two line traces with a spread of 30° in the direction the player character is facing.  
-* If an object is hit, then the hit object is passed to the [InteractSuccess](Programming#interactsuccess) event.  
+* If an object is hit, then the hit object is passed to the [InteractSuccess](TopDownCharacter#interactsuccess) event.  
 * If an object is not hit, then there is no object for the player to interact with.
 
 ### InteractSuccess
-Called automatically by [InputAction Interact](Programming#inputaction-interact) and [InteractSpreadCheck](Programming#interactspreadcheck) when an object is hit by line trace.  
-Checks that the object hit is overlapped by [InteractSphere](Programming#interactsphere).  
-If the object hit is overlapped by InteractSphere, then the object is passed to the [InteractWithObject](Programming#interactwithobject) event.  
+Called automatically by [InputAction Interact](TopDownCharacter#inputaction-interact) and [InteractSpreadCheck](TopDownCharacter#interactspreadcheck) when an object is hit by line trace.  
+Checks that the object hit is overlapped by [InteractSphere](TopDownCharacter#interactsphere).  
+If the object hit is overlapped by InteractSphere, then the object is passed to the [InteractWithObject](TopDownCharacter#interactwithobject) event.  
 If the object hit is not overlapped by InteractSphere, then the object is outside of the player character's influence.  
 
 ### InteractWithObject
-Called automatically by [InteractSuccess](Programming#interactsuccess), receives a reference to a hit actor.  
+Called automatically by [InteractSuccess](TopDownCharacter#interactsuccess), receives a reference to a hit actor.  
 Passes the name of the hit object through a switch.  
 If the name of the object matches a valid name in the switch then the corresponding execution path is followed.  
-* BP_Shelf - Casts hit object reference to BP_Shelf and passes this to the [PlaceItemOnShelf](Programming#placeitemonshelf) event.  
-* BP_Crate - Casts hit object reference to BP_Crate. Calls GetItemID function in BP_Crate and returns the item ID held by the crate. This item ID integer is passed to the [GetItem](Programming#getitem) event.  
-* BP_Table - Casts hit object reference to BP_Table. The execution path branches according to the [Carrying](Programming#carrying) boolean.  
-1. If the player is [Carrying](Programming#carrying) an item, the [ServeDrink](Programming#servedrink) event is called and passed a reference to the BP_Table hit.  
-2. If the player is not [Carrying](Programming#carrying) an item, the [ClearTable](Programming#cleartable) event is called and passed a reference to the BP_Table hit.  
-* BP_Sink - Calls [DownSink](Programming#downsink) event.
+* BP_Shelf - Casts hit object reference to BP_Shelf and passes this to the [PlaceItemOnShelf](TopDownCharacter#placeitemonshelf) event.  
+* BP_Crate - Casts hit object reference to BP_Crate. Calls GetItemID function in BP_Crate and returns the item ID held by the crate. This item ID integer is passed to the [GetItem](TopDownCharacter#getitem) event.  
+* BP_Table - Casts hit object reference to BP_Table. The execution path branches according to the [Carrying](TopDownCharacter#carrying) boolean.  
+1. If the player is [Carrying](TopDownCharacter#carrying) an item, the [ServeDrink](TopDownCharacter#servedrink) event is called and passed a reference to the BP_Table hit.  
+2. If the player is not [Carrying](TopDownCharacter#carrying) an item, the [ClearTable](TopDownCharacter#cleartable) event is called and passed a reference to the BP_Table hit.  
+* BP_Sink - Calls [DownSink](TopDownCharacter#downsink) event.
 
 ### PlaceItemOnShelf
-Called automatically by [InteractWithObject](Programming#interactwithobject), receives a reference to an instance of BP_Shelf.  
+Called automatically by [InteractWithObject](TopDownCharacter#interactwithobject), receives a reference to an instance of BP_Shelf.  
 Event performs one of two actions.  
-* If the player is [Carrying](Programming#carrying) an item, and the BP_Shelf is not stocked:  
+* If the player is [Carrying](TopDownCharacter#carrying) an item, and the BP_Shelf is not stocked:  
 1. The item sprite of the BP_Shelf is set to visible.  
-2. StockShelf is called in the BP_Shelf and passed the [ItemID](programming#itemid) held by the player.
-3. The [Carrying](Programming#carrying) boolean of the player is set to false.
-* If the player is not [Carrying](Programming#carrying) an item, and the BP_Shelf is stocked:  
-1. The PlayerPickUp function in the BP_Shelf is called and returns a DrinkID integer that is set as the value of the player's [ItemID](Programming#itemid).
+2. StockShelf is called in the BP_Shelf and passed the [ItemID](TopDownCharacter#itemid) held by the player.
+3. The [Carrying](TopDownCharacter#carrying) boolean of the player is set to false.
+* If the player is not [Carrying](TopDownCharacter#carrying) an item, and the BP_Shelf is stocked:  
+1. The PlayerPickUp function in the BP_Shelf is called and returns a DrinkID integer that is set as the value of the player's [ItemID](TopDownCharacter#itemid).
 2. The PlayerPickUp function also returns a sprite that is set as the sprite of the player's held item; the player's held item sprite is set to visible.
-3. The [Carrying](Programming#carrying) boolean of the player is set to true.  
-* If the player is not [Carrying](Programming#carrying) an item and the BP_Shelf is not stocked, nothing happens as both the player's hands and the shelf are empty.  
-* If the player is [Carrying](Programming#carrying) an item and the BP_Shelf is stocked, nothing happens as both the player's hands and the shelf are full.  
+3. The [Carrying](TopDownCharacter#carrying) boolean of the player is set to true.  
+* If the player is not [Carrying](TopDownCharacter#carrying) an item and the BP_Shelf is not stocked, nothing happens as both the player's hands and the shelf are empty.  
+* If the player is [Carrying](TopDownCharacter#carrying) an item and the BP_Shelf is stocked, nothing happens as both the player's hands and the shelf are full.  
 
 ### GetItem
 
