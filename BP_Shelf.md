@@ -2,8 +2,8 @@
 [Item](BP_Shelf#item)
 
 ### Variables
-[Stocked](BP_Shelf#stocked)
-[StockedItemID](BP_Shelf#stockeditemid)
+[Stocked](BP_Shelf#stocked)  
+[StockedItemID](BP_Shelf#stockeditemid)  
 
 ### Functions
 
