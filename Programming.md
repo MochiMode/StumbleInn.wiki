@@ -2,7 +2,8 @@
 ### Components
 [InteractSphere](Programming#interactsphere)
 ### Variables
-[carrying](Programming#carrying)
+[Carrying](Programming#carrying)
+[ItemID](Programming#itemid)
 ### Events
 [InputAction Interact](Programming#inputaction-interact)  
 [InteractSpreadCheck](Programming#interactspreadcheck)  
@@ -19,8 +20,11 @@
 A sphere collision component used to validate if interactive objects are within a specified distance of the player.  
 
 ### Variables
-### carrying
+### Carrying
 A boolean used to indicate whether the player is currently carrying an item.
+
+### ItemID
+An integer used to indicate the type of item being carried by the player.
 
 ### Events
 ### InputAction Interact
@@ -42,17 +46,27 @@ If the object hit is overlapped by InteractSphere, then the object is passed to 
 If the object hit is not overlapped by InteractSphere, then the object is outside of the player character's influence.  
 
 ### InteractWithObject
-Called automatically by [InteractSuccess](Programming#interactsuccess).  
+Called automatically by [InteractSuccess](Programming#interactsuccess), receives a reference to a hit actor.  
 Passes the name of the hit object through a switch.  
 If the name of the object matches a valid name in the switch then the corresponding execution path is followed.  
 * BP_Shelf - Casts hit object reference to BP_Shelf and passes this to the [PlaceItemOnShelf](Programming#placeitemonshelf) event.  
 * BP_Crate - Casts hit object reference to BP_Crate. Calls GetItemID function in BP_Crate and returns the item ID held by the crate. This item ID integer is passed to the [GetItem](Programming#getitem) event.  
-* BP_Table - Casts hit object reference to BP_Table. The execution path branches according to the [carrying](Programming#carrying) boolean.  
+* BP_Table - Casts hit object reference to BP_Table. The execution path branches according to the [Carrying](Programming#carrying) boolean.  
 1. If the player is carrying an item, the [ServeDrink](Programming#servedrink) event is called and passed a reference to the BP_Table hit.  
 2. If the player is not carrying an item, the [ClearTable](Programming#cleartable) event is called and passed a reference to the BP_Table hit.  
 * BP_Sink - Calls [DownSink](Programming#downsink) event.
 
 ### PlaceItemOnShelf
+Called automatically by [InteractWithObject](Programming#interactwithobject), receives a reference to an instance of BP_Shelf.  
+Event performs one of two actions.  
+* If the player is [Carrying](Programming#carrying) an item, and the BP_Shelf is not stocked -  
+1. the item sprite of the BP_Shelf is set to visible  
+2. StockShelf is called in the BP_Shelf and passed the [ItemID](programming#itemid) held by the player
+3. the [Carrying](Programming#carrying) boolean of the player is set to false
+* If the player is not [Carrying](Programming#carrying) an item, and the BP_Shelf is stocked -  
+1. the PlayerPickUp function in the BP_Shelf is called and returns a DrinkID integer that is set as the value of the player's [ItemID](Programming#itemid)
+2. the PlayerPickUp function also returns a sprite that is set as the sprite of the player's held item; the player's held item sprite is set to be visible
+3. the [Carrying](Programming#carrying) boolean of the player is set to true
 
 ### GetItem
 
