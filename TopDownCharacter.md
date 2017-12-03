@@ -57,9 +57,9 @@ If the name of the object matches a valid name in the switch then the correspond
 
 ### PlaceItemOnShelf
 Called automatically by [InteractWithObject](TopDownCharacter#interactwithobject), receives a reference to an instance of [BP_Shelf](BP_Shelf).  
-Event performs one of two actions.  
+This event can perform one of two actions.  
 * If the player is [Carrying](TopDownCharacter#carrying) an item, and the [BP_Shelf](BP_Shelf) is not stocked:  
-1. The item sprite of the [BP_Shelf](BP_Shelf) is set to visible.  
+1. The [Item](BP_Shelf#item) sprite of the [BP_Shelf](BP_Shelf) is set to visible.  
 2. StockShelf is called in the [BP_Shelf](BP_Shelf) and passed the [ItemID](TopDownCharacter#itemid) held by the player.
 3. The [Carrying](TopDownCharacter#carrying) boolean of the player is set to false.
 * If the player is not [Carrying](TopDownCharacter#carrying) an item, and the [BP_Shelf](BP_Shelf) is stocked:  
