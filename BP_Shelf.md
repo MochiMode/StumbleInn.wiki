@@ -21,7 +21,7 @@ A billboard sprite used to visually indicate what item is being stored on the sh
 A boolean used to indicate whether the shelf has an item placed on it.  
 
 ### StockedItemID
-An integer used to indicated the type of item placed on it.  
+An integer used to indicate the type of item stocked on the shelf.  
 
 ### Functions
 ### PlayerPickUp
