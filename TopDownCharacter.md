@@ -45,7 +45,8 @@ If the object hit is overlapped by InteractSphere, then the object is passed to 
 If the object hit is not overlapped by InteractSphere, then the object is outside of the player character's influence.  
 
 ### InteractWithObject
-Called automatically by [InteractSuccess](TopDownCharacter#interactsuccess), receives a reference to a hit actor.  
+Called automatically by [InteractSuccess](TopDownCharacter#interactsuccess).   
+Receives a reference to a hit actor.    
 Passes the name of the hit object through a switch.  
 If the name of the object matches a valid name in the switch then the corresponding execution path is followed.  
 * [BP_Shelf](BP_Shelf): Casts hit object reference to [BP_Shelf](BP_Shelf) and passes this to the [PlaceItemOnShelf](TopDownCharacter#placeitemonshelf) event.  
