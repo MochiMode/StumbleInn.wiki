@@ -26,8 +26,15 @@ An integer used to indicate the type of item stocked on the shelf.
 ### Functions
 ### PlayerPickUp
 Called automatically by [TopDownCharacter's](TopDownCharacter) [PlaceItemOnShelf](TopDownCharacter#placeitemonshelf).  
-Calls [EmptyShelf](BP_Shelf#emptyshelf) and passes through the [StockedItemID](BP_Shelf#stockeditemid).  
+Calls [EmptyShelf](BP_Shelf#emptyshelf) function and passes through the [StockedItemID](BP_Shelf#stockeditemid).  
 Returns the sprite component of [Item](BP_Shelf#item), and returns [StockedItemID](BP_Shelf#stockeditemid).  
+
+### EmptyShelf
+Called automatically by [PlayerPickUp](BP_Shelf#playerpickup).  
+Receives an integer value "StockedItemID".  
+[Stocked](BP_Shelf#stocked) boolean is set to false.  
+[StockedItemID](BP_Shelf#stockeditemid) is set to -1.  
+Always returns as successful. Success return boolean was originally implemented to indicate whether a shelf had the correct item that a shopper wanted, when the game was a supermarket simulator.  
 
 ### Events
 ### StockShelf
@@ -37,5 +44,3 @@ Sets the [Stocked](BP_Shelf#stocked) boolean to true.
 Sets the [StockedItemID](BP_Shelf#stockeditemid) integer to the received value of ItemID.  
 Passes the value of [StockedItemID](BP_Shelf#stockeditemid) through a switch and sets the sprite of the [Item](BP_Shelf#item) component to the corresponding sprite.  
 Sets the [Item](BP_Shelf#item) component to visible.  
-
-### EmptyShelf
