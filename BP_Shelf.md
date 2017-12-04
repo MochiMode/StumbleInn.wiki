@@ -26,7 +26,7 @@ An integer used to indicate the type of item stocked on the shelf.
 ### Functions
 ### PlayerPickUp
 Called automatically by [TopDownCharacter's](TopDownCharacter) [PlaceItemOnShelf](TopDownCharacter#placeitemonshelf).  
-Calls [EmptyShelf](BP_Shelf#emptyshelf).  
+Calls [EmptyShelf](BP_Shelf#emptyshelf) and passes through the [StockedItemID](BP_Shelf#stockeditemid).  
 Returns the sprite component of [Item](BP_Shelf#item), and returns [StockedItemID](BP_Shelf#stockeditemid).  
 
 ### Events
