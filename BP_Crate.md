@@ -4,7 +4,7 @@
 [ContainedItemID](BP_Crate#containteditemid)
 
 ### Functions
-### [GetItemID](BP_Crate#getitemid)
+[GetItemID](BP_Crate#getitemid)  
 
 ### Events
 
