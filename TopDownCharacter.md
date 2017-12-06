@@ -50,11 +50,11 @@ Receives a reference to a hit actor.
 Passes the name of the hit object through a switch.  
 If the name of the object matches a valid name in the switch then the corresponding execution path is followed.  
 * [BP_Shelf](BP_Shelf): Casts hit object reference to [BP_Shelf](BP_Shelf) and passes this to the [PlaceItemOnShelf](TopDownCharacter#placeitemonshelf) event.  
-* BP_Crate: Casts hit object reference to BP_Crate. Calls GetItemID function in BP_Crate and returns the item ID held by the crate. This item ID integer is passed to the [GetItem](TopDownCharacter#getitem) event.  
-* BP_Table: Casts hit object reference to BP_Table. The execution path branches according to the [Carrying](TopDownCharacter#carrying) boolean.  
-1. If the player is [Carrying](TopDownCharacter#carrying) an item, the [ServeDrink](TopDownCharacter#servedrink) event is called and passed a reference to the BP_Table hit.  
-2. If the player is not [Carrying](TopDownCharacter#carrying) an item, the [ClearTable](TopDownCharacter#cleartable) event is called and passed a reference to the BP_Table hit.  
-* BP_Sink: Calls [DownSink](TopDownCharacter#downsink) event.
+* [BP_Crate](BP_Crate): Casts hit object reference to [BP_Crate](BP_Crate). Calls [GetItemID](BP_Crate#getitemid) function in [BP_Crate](BP_Crate) and returns the item ID held by the crate. This item ID integer is passed to the [GetItem](TopDownCharacter#getitem) event.  
+* [BP_Table](BP_Table): Casts hit object reference to [BP_Table](BP_Table). The execution path branches according to the [Carrying](TopDownCharacter#carrying) boolean.  
+1. If the player is [Carrying](TopDownCharacter#carrying) an item, the [ServeDrink](TopDownCharacter#servedrink) event is called and passed a reference to the [BP_Table](BP_Table) hit.  
+2. If the player is not [Carrying](TopDownCharacter#carrying) an item, the [ClearTable](TopDownCharacter#cleartable) event is called and passed a reference to the [BP_Table](BP_Table) hit.  
+* [BP_Sink](BP_Sink): Calls [DownSink](TopDownCharacter#downsink) event.
 
 ### PlaceItemOnShelf
 Called automatically by [InteractWithObject](TopDownCharacter#interactwithobject).  
