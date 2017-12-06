@@ -2,7 +2,7 @@
 [TopDownCharacter](TopDownCharacter)  
 BP_Drinker  
 **Objects**  
-BP_Crate  
+[BP_Crate](BP_Crate)  
 BP_Table  
 [BP_Shelf](BP_Shelf)  
 BP_Sink  
