@@ -11,7 +11,7 @@
 ### Components
 
 ### Variables
-### GetItemID
+### ContainedItemID
 An integer value that indicates the type of item that is dispensed by the crate.  
 
 ### Functions
