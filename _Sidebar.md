@@ -1,6 +1,6 @@
 **Characters**  
 [TopDownCharacter](TopDownCharacter)  
-BP_Drinker  
+[BP_Drinker](BP_Drinker)    
 **Objects**  
 [BP_Crate](BP_Crate)  
 [BP_Table](BP_Table)  
