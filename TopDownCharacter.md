@@ -1,6 +1,6 @@
 ### Components
 [InteractSphere](TopDownCharacter#interactsphere)  
-[Item](TopDownCharacter#item)
+[Item](TopDownCharacter#item)  
 [ProgressBar](TopDownCharacter#progressbar)
 ### Variables
 [Carrying](TopDownCharacter#carrying)  
