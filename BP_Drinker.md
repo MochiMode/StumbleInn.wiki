@@ -12,6 +12,8 @@
 ## Events  
 [SetPatienceRate](BP_Drinker#setpatiencerate)  
 [ReceiveDrink](BP_Drinker#receivedrink)  
+[PayForDrink](BP_Drinker#payfordrink)  
+[DrinkDrink](BP_Drinker#drinkdrink)  
 
 ## Components  
 ### Patience
@@ -48,3 +50,9 @@ Calls [PayForDrink](BP_Drinker#payfordrink).
 Calls [DrinkDrink](BP_Drinker#drinkdrink).  
 Sets [HeldDrinkID](BP_Drinker#helddrinkid) to [WantedItem](BP_Drinker#wanteditem).  
 Sets [WantedItem](BP_Drinker#wanteditem) to -1.  
+
+### PayForDrink  
+Receives integer DrinkID.  
+
+
+### DrinkDrink  
