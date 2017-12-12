@@ -3,6 +3,7 @@
 [DrinkerArray](BP_Table#drinkerarray)  
 
 ## Variables
+[NumberAtTable](BP_Table#numberattable)  
 
 ## Functions
 [CheckCustomerOrder](BP_Table#checkcustomerorder)  
@@ -18,6 +19,8 @@ An array of billboard components that contains all empty glasses on the table.
 An array of [BP_Drinkers](BP_Drinker) that contains all drinkers associated with the table.  
 
 ## Variables
+### NumberAtTable
+Integer used to indicate how many [BP_Drinkers](BP_Drinker) are sat at the table.  
 
 ## Functions
 ### CheckCustomerOrder  
