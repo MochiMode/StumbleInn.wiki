@@ -1,16 +1,16 @@
-### Components
+## Components
 [InteractSphere](TopDownCharacter#interactsphere)  
 [Item](TopDownCharacter#item)  
 [ProgressBar](TopDownCharacter#progressbar)
-### Variables
+## Variables
 [Carrying](TopDownCharacter#carrying)  
 [ItemID](TopDownCharacter#itemid)  
 [InteractionProgress](TopDownCharacter#interactionprogress)  
 [InteractHeld](TopDownCharacter#interactheld)  
-### Functions
+## Functions
 [CheckBankBalance](TopDownCharacter#checkbankbalance)  
 [AddToProgress](TopDownCharacter#addtoprogress)  
-### Events
+## Events
 [InputAction Interact](TopDownCharacter#inputaction-interact)  
 [InteractSpreadCheck](TopDownCharacter#interactspreadcheck)  
 [InteractSuccess](TopDownCharacter#interactsuccess)  
@@ -21,7 +21,7 @@
 [ClearTable](TopDownCharacter#cleartable)  
 [DownSink](TopDownCharacter#downsink)  
 
-### Components
+## Components
 ### InteractSphere
 A sphere collision component used to validate if interactive objects are within a specified distance of the player.  
 
@@ -31,7 +31,7 @@ A billboard sprite that visually indicates the item held by the player.
 ### ProgressBar  
 A widget component used to indicate progress of timed actions.  
 
-### Variables
+## Variables
 ### Carrying
 A boolean used to indicate whether the player is currently carrying an item.
 
@@ -44,7 +44,7 @@ A float used to keep track of the time the player has been performing an action.
 ### InteractHeld
 A boolean used to indicate whether the interact button is held by the player.  
 
-### Functions
+## Functions
 ### CheckBankBalance
 Checks game instance to see if player has 5 or more money.  
 If the player does:
@@ -58,7 +58,7 @@ Updates percent of [ProgressBar](TopDownCharacter#progressbar).
 Returns Complete boolean as true when [InteractionProgress](TopDownCharacter#interactionprogress) is more than or equal to 1.  
 Returns Complete boolean as false when [InteractionProgress](TopDownCharacter#interactionprogress) is less than 1.  
 
-### Events
+## Events
 ### InputAction Interact
 Mapped to [space] and [face down].  
 Performs a line trace in the direction the player character is facing.  
