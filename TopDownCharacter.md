@@ -135,6 +135,7 @@ Uses the Complete boolean return value of [AddToProgress](TopDownCharacter#addto
 If progress is completed and return value is true:  
 * [ClearTable](BP_Table#cleartable) is called in the referenced [BP_Table](BP_Table).  
 * [InteractRelease](TopDownCharacter#interactrelease) is called.  
+  
 If progress is not completed and return value is false, [InteractHeld](TopDownCharacter#interactheld) is used to branch.  
 If interact button is held:  
 * Delay is called for the length of one frame.  
