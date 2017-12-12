@@ -140,6 +140,7 @@ If progress is not completed and return value is false, [InteractHeld](TopDownCh
 If interact button is held:  
 * Delay is called for the length of one frame.  
 * [ClearTable](TopDownCharacter#cleartable) is called again and passed a reference to the received [BP_Table](BP_Table).  
+  
 If interact button is not held:  
 * [InteractRelease](TopDownCharacter#interactrelease) is called.  
 
