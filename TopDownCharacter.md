@@ -1,11 +1,15 @@
 ### Components
 [InteractSphere](TopDownCharacter#interactsphere)  
 [Item](TopDownCharacter#item)
+[ProgressBar](TopDownCharacter#progressbar)
 ### Variables
 [Carrying](TopDownCharacter#carrying)  
 [ItemID](TopDownCharacter#itemid)  
+[InteractionProgress](TopDownCharacter#interactionprogress)  
+[InteractHeld](TopDownCharacter#interactheld)  
 ### Functions
-[CheckBankBalance](TopDownCharacter#checkbankbalance)
+[CheckBankBalance](TopDownCharacter#checkbankbalance)  
+[AddToProgress](TopDownCharacter#addtoprogress)  
 ### Events
 [InputAction Interact](TopDownCharacter#inputaction-interact)  
 [InteractSpreadCheck](TopDownCharacter#interactspreadcheck)  
@@ -24,6 +28,9 @@ A sphere collision component used to validate if interactive objects are within 
 ### Item
 A billboard sprite that visually indicates the item held by the player.  
 
+### ProgressBar  
+A widget component used to indicate progress of timed actions.  
+
 ### Variables
 ### Carrying
 A boolean used to indicate whether the player is currently carrying an item.
@@ -31,12 +38,25 @@ A boolean used to indicate whether the player is currently carrying an item.
 ### ItemID
 An integer used to indicate the type of item being carried by the player.
 
+### InteractionProgress
+A float used to keep track of the time the player has been performing an action.  
+
+### InteractHeld
+A boolean used to indicate whether the interact button is held by the player.  
+
 ### Functions
 ### CheckBankBalance
 Checks game instance to see if player has 5 or more money.  
 If the player does:
 * The HUD is updated with the new bank balance.    
 * The function returns the "successful" boolean as true.  
+
+### AddToProgress  
+Receives float factor.  
+Adds delta time multiplied by factor to [InteractionProgress](TopDownCharacter#interactionprogress).  
+Updates percent of [ProgressBar](TopDownCharacter#progressbar).  
+Returns Complete boolean as true when [InteractionProgress](TopDownCharacter#interactionprogress) is more than or equal to 1.  
+Returns Complete boolean as false when [InteractionProgress](TopDownCharacter#interactionprogress) is less than 1.  
 
 ### Events
 ### InputAction Interact
@@ -99,7 +119,7 @@ Does nothing if the player is already carrying or too poor.
 
 ### ServeDrink
 Called automatically by [InteractWithObject](TopDownCharacter#interactwithobject).  
-Receives reference to a [BP_Table](Bp_Table).  
+Receives reference to a [BP_Table](BP_Table).  
 Only does something if the player is [carrying](TopDownCharacter#carrying).  
 Calls [CheckCustomerOrder](BP_Table#checkcustomerorder) in referenced table, sends [DrinkID](TopDownCharacter#drinkid).  
 If [CheckCustomerOrder](BP_Table#checkcustomerorder) returns as successful:  
@@ -107,6 +127,20 @@ If [CheckCustomerOrder](BP_Table#checkcustomerorder) returns as successful:
 * [Item](TopDownCharacter#item) is set to be invisible.  
 
 ### ClearTable
+Called automatically by [InteractWithObject](TopDownCharacter#interactwithobject).  
+Receives reference to a [BP_Table](BP_Table).  
+Sets [ProgressBar](TopDownCharacter#progressbar) to visible.  
+Calls [AddToProgress](TopDownCharacter#addtoprogress) with an input float factor 1. 
+Uses the Complete boolean return value of [AddToProgress](TopDownCharacter#addtoprogress) to branch.  
+If progress is completed and return value is true:  
+* [ClearTable](BP_Table#cleartable) is called in the referenced [BP_Table](BP_Table).  
+* [InteractRelease](TopDownCharacter#interactrelease) is called.  
+If progress is not completed and return value is false, [InteractHeld](TopDownCharacter#interactheld) is used to branch.  
+If interact button is held:  
+* Delay is called for the length of one frame.  
+* [ClearTable](TopDownCharacter#cleartable) is called again and passed a reference to the received [BP_Table](BP_Table).  
+If interact button is not held:  
+* [InteractRelease](TopDownCharacter#interactrelease) is called.  
 
 ### DownSink
 Called automatically by [InteractWithObject](TopDownCharacter#interactwithobject).  
