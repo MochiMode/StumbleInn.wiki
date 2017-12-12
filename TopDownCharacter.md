@@ -1,5 +1,6 @@
 ### Components
 [InteractSphere](TopDownCharacter#interactsphere)
+[Item](TopDownCharacter#item)
 ### Variables
 [Carrying](TopDownCharacter#carrying)  
 [ItemID](TopDownCharacter#itemid)  
@@ -19,6 +20,9 @@
 ### Components
 ### InteractSphere
 A sphere collision component used to validate if interactive objects are within a specified distance of the player.  
+
+### Item
+A billboard sprite that visually indicates the item held by the player.  
 
 ### Variables
 ### Carrying
