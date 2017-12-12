@@ -20,6 +20,7 @@
 [ServeDrink](TopDownCharacter#servedrink)  
 [ClearTable](TopDownCharacter#cleartable)  
 [DownSink](TopDownCharacter#downsink)  
+[InteractRelease](TopDownCharacter#interactrelease)  
 
 ## Components
 ### InteractSphere
@@ -149,3 +150,8 @@ Called automatically by [InteractWithObject](TopDownCharacter#interactwithobject
 If the player is [carrying](TopDownCharacter#carrying):  
 * [Carrying](TopDownCharacter#carrying) is set to false.
 * [Item](TopDownCharacter#item) is set to be invisible.  
+
+### InteractRelease  
+Sets [InteractHeld](TopDownCharacter#interactheld) to false.  
+Sets [ProgressBar](TopDownCharacter#progressbar) to be invisible.  
+Sets [InteractionProgress](TopDownCharacter#interactionprogress) to 0.  
