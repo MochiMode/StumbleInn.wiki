@@ -1,5 +1,5 @@
 ### Components
-[InteractSphere](TopDownCharacter#interactsphere)
+[InteractSphere](TopDownCharacter#interactsphere)  
 [Item](TopDownCharacter#item)
 ### Variables
 [Carrying](TopDownCharacter#carrying)  
