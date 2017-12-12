@@ -98,6 +98,12 @@ If returned successfully:
 Does nothing if the player is already carrying or too poor.  
 
 ### ServeDrink
+Receives reference to a [BP_Table](Bp_Table).  
+Only does something if the player is [carrying](TopDownCharacter#carrying).  
+Calls [CheckCustomerOrder](BP_Table#checkcustomerorder) in referenced table, sends [DrinkID](TopDownCharacter#drinkid).  
+If [CheckCustomerOrder](BP_Table#checkcustomerorder) returns as successful:  
+* [Carrying](TopDownCharacter#carrying) is set to false.  
+* [Item](TopDownCharacter#item) is set to be invisible.  
 
 ### ClearTable
 
