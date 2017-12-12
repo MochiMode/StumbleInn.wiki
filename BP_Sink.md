@@ -1,6 +1,6 @@
-### Components
+## Components
 [Sink](BP_Sink#sink)  
 
-### Components
-## Sink
+## Components
+### Sink
 Static mesh component that visually represents sink.  
