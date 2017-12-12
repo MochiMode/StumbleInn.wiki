@@ -3,6 +3,8 @@
 ### Variables
 [Carrying](TopDownCharacter#carrying)  
 [ItemID](TopDownCharacter#itemid)  
+### Functions
+[CheckBankBalance](TopDownCharacter#checkbankbalance)
 ### Events
 [InputAction Interact](TopDownCharacter#inputaction-interact)  
 [InteractSpreadCheck](TopDownCharacter#interactspreadcheck)  
@@ -24,6 +26,13 @@ A boolean used to indicate whether the player is currently carrying an item.
 
 ### ItemID
 An integer used to indicate the type of item being carried by the player.
+
+### Functions
+### CheckBankBalance
+Checks game instance to see if player has 5 or more money.  
+If the player does:
+* The HUD is updated with the new bank balance.    
+* The function returns the "successful" boolean as true.  
 
 ### Events
 ### InputAction Interact
@@ -72,6 +81,17 @@ This event can perform one of two actions.
 * If the player is [carrying](TopDownCharacter#carrying) an item and the [BP_Shelf](BP_Shelf) is [stocked](BP_Shelf#stocked), nothing happens as both the player's hands and the shelf are full.  
 
 ### GetItem
+Called automatically by [InteractWithObject](TopDownCharacter#interactwithobject).  
+Receives an integer from return of [BP_Crate's](BP_Crate) [GetItemID](BP_Crate#getitemid).  
+Only does something if the player is [carrying](TopDownCharacter#carrying).  
+Calls [CheckBankBalance](TopDownCharacter#checkbankbalance) and branches according to return boolean.  
+If returned successfully:
+* The [Item](TopDownCharacter#item) component is set to visible.
+* [Carrying](TopDownCharacter#carrying) is set to true.
+* [ItemID](TopDownCharacter#itemid) is set to received integer value.
+* A W_MoneyIndicator widget is spawned at the location the item was got.  
+* The [Item](TopDownCharacter#item) component's sprite is set to the relevant item type.
+Does nothing if the player is already carrying or too poor.  
 
 ### ServeDrink
 
