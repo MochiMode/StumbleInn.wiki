@@ -98,6 +98,7 @@ If returned successfully:
 Does nothing if the player is already carrying or too poor.  
 
 ### ServeDrink
+Called automatically by [InteractWithObject](TopDownCharacter#interactwithobject).  
 Receives reference to a [BP_Table](Bp_Table).  
 Only does something if the player is [carrying](TopDownCharacter#carrying).  
 Calls [CheckCustomerOrder](BP_Table#checkcustomerorder) in referenced table, sends [DrinkID](TopDownCharacter#drinkid).  
@@ -108,3 +109,7 @@ If [CheckCustomerOrder](BP_Table#checkcustomerorder) returns as successful:
 ### ClearTable
 
 ### DownSink
+Called automatically by [InteractWithObject](TopDownCharacter#interactwithobject).  
+If the player is [carrying](TopDownCharacter#carrying):  
+* [Carrying](TopDownCharacter#carrying) is set to false.
+* [Item](TopDownCharacter#item) is set to be invisible.  
