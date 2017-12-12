@@ -5,6 +5,7 @@
 ## Variables
 
 ## Functions
+[CheckCustomerOrder](BP_Table#checkcustomerorder)  
 
 ## Events
 [ClearTable](BP_Table#cleartable)  
@@ -19,6 +20,16 @@ An array of [BP_Drinkers](BP_Drinker) that contains all drinkers associated with
 ## Variables
 
 ## Functions
+### CheckCustomerOrder  
+Called automatically by [TopDownCharacter's](TopDownCharacter) [InteractWithObject](TopDownCharacter#interactwithobject).  
+Receives integer DrinkID.  
+Checks [WantedItem](BP_Drinker#wanteditem) of all [BP_Drinkers](BP_Drinker) in [DrinkerArray](BP_Table#drinkerarray).  
+If the wanted item integer matches the received drink ID integer:
+* [ReceiveDrink](BP_Drinker#receivedrink) is called in the [BP_Drinker](BP_Drinker).  
+* Function returns Successful boolean as true.  
+
+If there are no matches with the received drink ID integer:  
+* Function returns Successful boolean as false.  
 
 ## Events
 ### ClearTable
